@@ -10,7 +10,7 @@
   <meta property="og:title" content="VAINEA Presale — Wear your state of mind">
   <meta property="og:description" content="Trag dich ein und shoppe die erste Kollektion vor allen anderen.">
   <meta property="og:url" content="{{ canonical_url }}">
-  <meta property="og:image" content="{{ request.url_for('static', path='images/hero-sun.jpg') }}">
+  <meta property="og:image" content="{{ request.url_for('static', path='images/presale-share.png') }}">
   <meta name="twitter:card" content="summary_large_image">
   <script src="/static/js/presale.js" defer></script>
 {% endblock %}
@@ -20,13 +20,16 @@
 <section class="presale-hero" style="--accent: {{ active.hex_color }}" data-presale-hero>
   {% for s in states %}
   <div class="presale-slide{% if s.slug == active.slug %} is-active{% endif %}" data-slide="{{ s.slug }}"
-       style="background-image:url('{{ s.hero_image_url }}');background-position:{{ s.hero_image_position }}"></div>
+       style="--state: {{ s.hex_color }}">
+    <span class="presale-stage-mark">{{ logo.bildmarke() }}</span>
+    <p class="presale-stage-line">{{ s.brand_line }}</p>
+  </div>
   {% endfor %}
 
   <div class="presale-card" id="anmelden">
     <p class="eyebrow">Presale</p>
     <h1 class="h-editorial">Wear your state of mind.</h1>
-    <p class="presale-lead">Trag dich ein und shoppe unsere erste Kollektion vor allen anderen.</p>
+    <p class="presale-lead">Etwas Neues kommt. In vier Farben. Trag dich ein und sei vor allen anderen dabei.</p>
 
     {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
 

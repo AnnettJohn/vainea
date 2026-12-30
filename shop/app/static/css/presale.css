@@ -7,8 +7,18 @@ body.presale{padding-top:0;}
 
 .presale-hero{position:relative;display:flex;align-items:center;min-height:calc(100svh - 72px);
   padding:40px var(--gutter);}
-.presale-slide{position:absolute;inset:0;background-size:cover;opacity:0;transition:opacity .5s ease;}
-.presale-slide.is-active{opacity:1;}
+.presale-slide{position:absolute;inset:0;opacity:0;visibility:hidden;
+  transition:opacity .5s ease,visibility .5s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding-left:460px;
+  /* Nur ein Hauch der State-Farbe, die volle Farbe trägt das Zeichen. */
+  background:color-mix(in srgb, var(--state) 14%, var(--soft-white));}
+.presale-slide.is-active{opacity:1;visibility:visible;}
+.presale-stage-mark{display:flex;align-items:center;justify-content:center;width:176px;height:176px;
+  border-radius:50%;background:#fff;color:var(--state);
+  box-shadow:0 24px 50px -30px rgba(37,37,37,.35);}
+.presale-stage-mark .logo-mark{width:54%;height:auto;}
+.presale-stage-line{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,3vw,2.6rem);
+  line-height:1.2;text-align:center;padding:0 16px;color:var(--ink);}
 .presale-card{position:relative;width:100%;max-width:460px;background:var(--soft-white);
   border-radius:var(--radius);border-top:6px solid var(--accent);padding:30px clamp(20px,4vw,34px);
   box-shadow:0 30px 60px -30px rgba(37,37,37,.5);scroll-margin-top:20px;}
@@ -62,10 +72,18 @@ body.presale{padding-top:0;}
 .presale-sizes legend{margin-inline:auto;}
 .presale-note{font-size:.82rem;}
 
+@media (min-width:721px) and (max-width:900px){
+  .presale-slide{padding-left:0;align-items:flex-end;padding-right:4vw;}
+  .presale-stage-mark{width:130px;height:130px;}
+  .presale-stage-line{font-size:1.4rem;}
+}
+
 @media (max-width:720px){
   .presale-header{padding:16px 20px;}
   .presale-hero{display:flow-root;min-height:0;padding:0;}
-  .presale-slide{bottom:auto;height:38svh;}
+  .presale-slide{bottom:auto;height:38svh;justify-content:flex-start;gap:1.6svh;padding:3.2svh 0 0;}
+  .presale-stage-mark{width:13svh;height:13svh;}
+  .presale-stage-line{font-size:1.45rem;}
   .presale-card{max-width:none;margin-top:26svh;border-radius:16px 16px 0 0;box-shadow:none;}
   .presale-steps{grid-template-columns:1fr;}
   .presale-moods{grid-template-columns:repeat(2,1fr);}

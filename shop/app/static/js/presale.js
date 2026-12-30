@@ -1,4 +1,4 @@
-/* Ein Tipp auf einen State wechselt Bild und Akzentfarbe. Ein zweiter Tipp
+/* Ein Tipp auf einen State wechselt die Farbbühne und Akzentfarbe. Ein zweiter Tipp
    hebt die Auswahl wieder auf, denn die Angabe ist freiwillig. Ohne
    JavaScript funktioniert das Formular genauso. */
 (function () {
