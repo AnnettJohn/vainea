@@ -16,6 +16,7 @@
 {% endblock %}
 
 {% block content %}
+{% import "partials/logo.html" as logo %}
 <section class="presale-hero" style="--accent: {{ active.hex_color }}" data-presale-hero>
   {% for s in states %}
   <div class="presale-slide{% if s.slug == active.slug %} is-active{% endif %}" data-slide="{{ s.slug }}"
@@ -76,7 +77,7 @@
   <ul class="presale-moods">
     {% for s in states %}
     <li>
-      {% if s.circle_image_url %}<img src="{{ s.circle_image_url }}" alt="" loading="lazy">{% endif %}
+      <span class="presale-mark" style="color: {{ s.hex_color }}">{{ logo.bildmarke() }}</span>
       <h3 style="--chip: {{ s.hex_color }}">{{ s.name }}</h3>
       <p>{{ s.mood_text }}</p>
     </li>

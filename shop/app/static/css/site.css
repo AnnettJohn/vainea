@@ -198,9 +198,10 @@
   .hero-cta:hover svg{transform:translateX(3px);}
   .hero-state-row{display:flex;gap:18px;margin-top:38px;flex-wrap:wrap;}
   .hero-state-btn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:2px;cursor:pointer;color:rgba(251,250,245,.75);}
-  .hero-state-circle{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(251,250,245,.5);background-size:cover;background-position:center;background-color:rgba(251,250,245,.15);box-shadow:0 4px 14px -6px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .2s ease;}
+  .hero-state-circle{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(251,250,245,.5);display:flex;align-items:center;justify-content:center;background:#fff;color:var(--accent);box-shadow:0 4px 14px -6px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .2s ease;}
   .hero-state-btn.is-active .hero-state-circle{transform:scale(1.08);border-color:var(--soft-white);box-shadow:0 0 0 2px var(--soft-white),0 0 0 3px var(--accent),0 4px 14px -6px rgba(0,0,0,.35);}
   .hero-state-btn:hover .hero-state-circle{transform:scale(1.04);}
+  .hero-state-circle .logo-mark{width:58%;height:auto;}
   .hero-state-label{font-size:.62rem;letter-spacing:.09em;font-weight:700;text-transform:uppercase;color:rgba(251,250,245,.68);transition:color .2s ease;}
   .hero-state-btn.is-active .hero-state-label{color:var(--soft-white);}
   .hero-state-tick{width:1px;height:13px;background:rgba(251,250,245,.35);margin-top:1px;transition:background .2s ease,height .2s ease;}

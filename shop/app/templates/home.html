@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "partials/icons.html" as ico %}
 {% block content %}
+{% import "partials/logo.html" as logo %}
 
 {#- Sektionsreihenfolge und Markup 1:1 aus appHtml() des Click-Dummys:
     hero / states-grid / brand-line / featured / detail-story / shop-the-look /
@@ -29,7 +30,7 @@
                 data-hero-select="{{ s.slug }}" data-hero-num="{{ s.num }}" data-hero-name="{{ s.name }}"
                 data-hero-mood="{{ s.mood_text }}" data-hero-line="{{ s.brand_line }}" data-hero-hex="{{ s.hex_color }}"
                 aria-label="Show {{ s.name }} — {{ s.brand_line }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
-          <span class="hero-state-circle" style="background-image:url('{{ s.circle_image_url }}')"></span>
+          <span class="hero-state-circle">{{ logo.bildmarke() }}</span>
           <span class="hero-state-label">{{ s.name }}</span>
           <span class="hero-state-tick"></span>
         </button>
