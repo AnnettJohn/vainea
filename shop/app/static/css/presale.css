@@ -42,7 +42,7 @@ body.presale{padding-top:0;}
 .presale-section h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:32px;}
 .presale-steps,.presale-moods{list-style:none;display:grid;gap:28px;max-width:900px;margin:0 auto;padding:0;}
 .presale-steps{grid-template-columns:repeat(3,1fr);}
-.presale-steps b{font-family:var(--serif);font-size:2rem;font-weight:500;}
+.presale-steps b{font-family:var(--serif);font-weight:300;font-size:2rem;}
 .presale-steps p,.presale-moods p{margin-top:6px;font-size:.86rem;line-height:1.5;color:var(--ink-70);}
 .presale-moods{grid-template-columns:repeat(4,1fr);}
 .presale-moods img{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 14px;}
