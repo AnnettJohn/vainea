@@ -113,3 +113,6 @@ body.presale{padding-top:0;}
 /* Rechtsseiten im schlanken Rahmen: lange Wörter dürfen nicht überlaufen. */
 .presale .section-head h2{font-size:clamp(1.3rem,6vw,2.2rem);}
 .presale .legal-body{margin-inline:auto;overflow-wrap:anywhere;hyphens:auto;}
+
+/* SEA ist dunkel: beim Überfahren helle Schrift. */
+.presale-hero[data-state="sea"] .btn:hover{color:#fff;}

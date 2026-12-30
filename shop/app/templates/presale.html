@@ -24,7 +24,7 @@
     <a class="btn presale-intro-cta" href="#anmelden">Auf die Waitinglist</a>
 </section>
 
-<section class="presale-hero" style="--accent: {{ active.hex_color }}" data-presale-hero>
+<section class="presale-hero" style="--accent: {{ active.hex_color }}" data-presale-hero data-state="{{ active.slug }}">
   {% for s in states %}
   <div class="presale-slide{% if s.slug == active.slug %} is-active{% endif %}" data-slide="{{ s.slug }}"
        style="--state: {{ s.hex_color }}">

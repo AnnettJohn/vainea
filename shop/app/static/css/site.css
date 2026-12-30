@@ -68,7 +68,7 @@
     transition:background .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
     white-space:nowrap;
   }
-  .btn:hover{background:var(--accent, var(--ink));border-color:var(--accent, var(--ink));color:var(--ink);}
+  .btn:hover{background:var(--accent, #FF4F1F);border-color:var(--accent, #FF4F1F);color:var(--ink);}
   .btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);}
   .btn--ghost:hover{background:var(--ink);color:var(--soft-white);}
   .btn--line{background:transparent;color:var(--soft-white);border:1px solid rgba(251,250,245,.6);}

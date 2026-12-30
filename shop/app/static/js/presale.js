@@ -16,6 +16,7 @@
       }
       current = radio;
       hero.style.setProperty("--accent", radio.dataset.hex);
+      hero.dataset.state = radio.value;
       hero.querySelectorAll("[data-slide]").forEach(function (slide) {
         slide.classList.toggle("is-active", slide.dataset.slide === radio.value);
       });
