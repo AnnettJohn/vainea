@@ -1,11 +1,17 @@
 /* Presale-Seiten. Farben, Schriften und Buttons kommen aus site.css. */
 body.presale{padding-top:0;}
 .presale-header{display:flex;justify-content:center;padding:22px 20px;}
+.presale-header .logo svg.logo-lockup{width:156px;height:auto;display:block;}
 .presale-footer{display:flex;justify-content:center;gap:24px;padding:28px 20px 40px;
   border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-50);}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 
-.presale-hero{position:relative;display:flex;align-items:center;min-height:calc(100svh - 72px);
+.presale-intro{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) 24px clamp(32px,4vw,52px);text-align:center;}
+.presale-intro h1{font-size:clamp(2rem,4.6vw,3.6rem);margin-top:12px;}
+.presale-intro .presale-lead{max-width:62ch;margin:18px auto 0;text-wrap:pretty;}
+.presale-intro-cta{margin-top:24px;}
+
+.presale-hero{position:relative;display:flex;align-items:center;min-height:640px;
   padding:40px var(--gutter);}
 .presale-slide{position:absolute;inset:0;opacity:0;visibility:hidden;
   transition:opacity .5s ease,visibility .5s;
@@ -22,9 +28,12 @@ body.presale{padding-top:0;}
 .presale-card{position:relative;width:100%;max-width:460px;background:var(--soft-white);
   border-radius:var(--radius);border-top:6px solid var(--accent);padding:30px clamp(20px,4vw,34px);
   box-shadow:0 30px 60px -30px rgba(37,37,37,.5);scroll-margin-top:20px;}
-.presale-card h1{font-size:clamp(2.1rem,4vw,3rem);margin-top:8px;}
+.presale-card h2{font-size:clamp(1.7rem,3vw,2.2rem);}
 .presale-lead{margin-top:10px;color:var(--ink-70);line-height:1.5;}
 
+.presale-invite{margin-top:14px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--vanilla);
+  border-radius:0 var(--radius) var(--radius) 0;font-size:.84rem;line-height:1.5;}
+.presale-invite p + p{margin-top:4px;color:var(--ink-70);}
 .presale-form{display:flex;flex-direction:column;gap:16px;margin-top:20px;}
 .presale-input{width:100%;padding:14px 16px;border:1px solid var(--ink-30);border-radius:var(--radius);
   background:var(--soft-white);color:var(--ink);font-size:1rem;}
@@ -72,19 +81,31 @@ body.presale{padding-top:0;}
 .presale-sizes legend{margin-inline:auto;}
 .presale-note{font-size:.82rem;}
 
+.presale-stage-mood{margin-top:-16px;padding:0 16px;text-align:center;font-size:.78rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-70);}
+
+.presale-stage-story{max-width:580px;text-wrap:balance;margin-top:-6px;padding:0 20px;text-align:center;
+  font-size:1rem;line-height:1.65;color:var(--ink-70);}
+
 @media (min-width:721px) and (max-width:900px){
   .presale-slide{padding-left:0;align-items:flex-end;padding-right:4vw;}
   .presale-stage-mark{width:130px;height:130px;}
   .presale-stage-line{font-size:1.4rem;}
+  .presale-stage-story{max-width:24ch;font-size:.86rem;}
 }
 
 @media (max-width:720px){
   .presale-header{padding:16px 20px;}
-  .presale-hero{display:flow-root;min-height:0;padding:0;}
-  .presale-slide{bottom:auto;height:38svh;justify-content:flex-start;gap:1.6svh;padding:3.2svh 0 0;}
-  .presale-stage-mark{width:13svh;height:13svh;}
+  /* Die vier Bühnen liegen in derselben Rasterzelle, die längste gibt die Höhe vor. */
+  .presale-hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;padding:0;}
+  .presale-slide{position:relative;inset:auto;grid-area:1/1;justify-content:flex-start;gap:10px;padding:14px 0 30px;}
+  .presale-stage-mark{width:68px;height:68px;}
   .presale-stage-line{font-size:1.45rem;}
-  .presale-card{max-width:none;margin-top:26svh;border-radius:16px 16px 0 0;box-shadow:none;}
+  .presale-stage-mood{margin-top:-6px;font-size:.66rem;}
+  .presale-stage-story{margin-top:0;font-size:.86rem;line-height:1.55;}
+  .presale-intro h1{font-size:2rem;}
+  .presale-lead{font-size:.9rem;}
+  .presale-card{grid-area:2/1;max-width:none;margin-top:-16px;border-radius:16px 16px 0 0;box-shadow:none;}
   .presale-steps{grid-template-columns:1fr;}
   .presale-moods{grid-template-columns:repeat(2,1fr);}
 }

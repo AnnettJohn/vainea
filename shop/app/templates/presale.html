@@ -17,21 +17,33 @@
 
 {% block content %}
 {% import "partials/logo.html" as logo %}
+<section class="presale-intro">
+    <p class="eyebrow">Presale · Wear your state of mind</p>
+    <h1 class="h-editorial">Luxus, der sich leicht anfühlt.</h1>
+    <p class="presale-lead">Dein Gefühl, deine Farbe, dein Bademantel. Sonnig, frei, sanft oder strahlend: weiches Frottee, lässige Kapuze, Zip statt Knoten und dein State als Akzent. Sportlich, elegant und ganz du. Entdecke unsere neuartige Bademantel-Kollektion.</p>
+    <a class="btn presale-intro-cta" href="#anmelden">Zum Presale anmelden</a>
+</section>
+
 <section class="presale-hero" style="--accent: {{ active.hex_color }}" data-presale-hero>
   {% for s in states %}
   <div class="presale-slide{% if s.slug == active.slug %} is-active{% endif %}" data-slide="{{ s.slug }}"
        style="--state: {{ s.hex_color }}">
     <span class="presale-stage-mark">{{ logo.bildmarke() }}</span>
     <p class="presale-stage-line">{{ s.brand_line }}</p>
+    <p class="presale-stage-mood">{{ s.mood_text }}</p>
+    <p class="presale-stage-story">{{ s.story_text }}</p>
   </div>
   {% endfor %}
 
   <div class="presale-card" id="anmelden">
-    <p class="eyebrow">Presale</p>
-    <h1 class="h-editorial">Wear your state of mind.</h1>
-    <p class="presale-lead">Etwas Neues kommt. In vier Farben. Trag dich ein und sei vor allen anderen dabei.</p>
+    <h2 class="h-editorial">Sei zuerst dabei.</h2>
 
     {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+
+    <div class="presale-invite">
+      <p><strong>Melde dich zum Presale an.</strong> Du erfährst zuerst, wenn es losgeht.</p>
+      <p>Mit deiner Registrierung nimmst du automatisch an der Verlosung für unsere Launchparty teil.</p>
+    </div>
 
     <form method="post" action="/presale" class="presale-form">
       <label class="visually-hidden" for="email">Deine E-Mail-Adresse</label>
@@ -59,7 +71,7 @@
         <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
 
-      <button class="btn presale-submit" type="submit">Auf die Liste</button>
+      <button class="btn presale-submit" type="submit">Zum Presale anmelden</button>
       <p class="presale-consent">{{ consent_presale }}
         Mehr dazu in der <a href="/legal/datenschutz">Datenschutzerklärung</a>.</p>
     </form>
@@ -92,10 +104,12 @@
   <h2 class="h-editorial">Kurz erklärt</h2>
   <dl class="presale-faq">
     <dt>Wann geht es los?</dt><dd>Den Termin erfährst du zuerst per E-Mail.</dd>
+    <dt>Komme ich zur Launchparty?</dt>
+    <dd>Wer seine Anmeldung bestätigt hat, nimmt automatisch an der Verlosung der Einladungen teil. Die Plätze sind begrenzt, ein Anspruch besteht nicht.</dd>
     <dt>Muss ich etwas kaufen?</dt><dd>Nein. Die Anmeldung ist kostenlos und verpflichtet dich zu nichts.</dd>
     <dt>Wohin liefert ihr?</dt><dd>Nach Deutschland, Österreich und in die Schweiz.</dd>
     <dt>Wie melde ich mich ab?</dt><dd>Mit einem Klick auf den Link in jeder E-Mail.</dd>
   </dl>
-  <p class="presale-back"><a class="btn btn--ghost" href="#anmelden">Auf die Liste</a></p>
+  <p class="presale-back"><a class="btn btn--ghost" href="#anmelden">Zum Presale anmelden</a></p>
 </section>
 {% endblock %}

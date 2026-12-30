@@ -961,3 +961,4 @@ a.quiz-mini-card{display:block;}
 /* Der Dummy zeigt ein Platzhalter-Logo, der Shop die finale Wortmarke
    (partials/logo.html). Am Bildschirm mindestens 140 px breit. */
 .logo svg.logo-wordmark{width:148px;height:auto;display:block;}
+.logo svg.logo-lockup{width:142px;height:auto;display:block;}

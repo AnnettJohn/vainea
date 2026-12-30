@@ -36,7 +36,8 @@ SIZES = ["XS", "S", "M", "L", "XL"]
 # Wortlaut der Einwilligung. Formular und gespeicherter Nachweis nutzen
 # dieselben Konstanten, damit beide nicht auseinanderlaufen.
 CONSENT_PRESALE = (
-    "Mit dem Absenden willigst du ein, dass VAINEA dir E-Mails zum Presale schickt. "
+    "Mit dem Absenden willigst du ein, dass VAINEA dir E-Mails zum Presale und eine mögliche "
+    "Einladung zur Launchparty schickt. "
     "Du kannst dich jederzeit über den Link in jeder E-Mail abmelden."
 )
 CONSENT_NEWSLETTER = "Schickt mir auch nach dem Presale Neuheiten per E-Mail."
