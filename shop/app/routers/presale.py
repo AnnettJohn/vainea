@@ -14,7 +14,18 @@ from app.models.presale import PresaleSignup, PresaleStatus
 
 # Bewusst ohne get_base_context: Die Seite zeigt weder Warenkorb noch Konto
 # und setzt keine Cookies, braucht also auch keinen Cookie-Banner.
-router = APIRouter(prefix="/presale")
+router = APIRouter(prefix="/waitinglist")
+# Alte Adresse: bereits geteilte Links und Links in verschickten Mails.
+legacy_router = APIRouter()
+
+
+@legacy_router.api_route("/presale", methods=["GET", "POST"], include_in_schema=False)
+@legacy_router.api_route("/presale/{rest:path}", methods=["GET", "POST"], include_in_schema=False)
+async def old_address(request: Request, rest: str = ""):
+    target = "/waitinglist" + (f"/{rest}" if rest else "")
+    if request.url.query:
+        target += f"?{request.url.query}"
+    return RedirectResponse(target, status_code=status.HTTP_308_PERMANENT_REDIRECT)
 logger = logging.getLogger(__name__)
 
 FEHLER_ADRESSE = "Diese E-Mail-Adresse scheint nicht zu stimmen. Bitte prüfe sie noch einmal."

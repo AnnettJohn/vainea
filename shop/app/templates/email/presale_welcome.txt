@@ -1,6 +1,6 @@
 Du bist dabei.
 
-{% if from_home %}Du bekommst ab jetzt Neuheiten von VAINEA und erfährst, wenn der Presale losgeht.{% else %}Du stehst auf der VAINEA Presale-Liste. Wir melden uns, bevor es losgeht, damit du vor allen anderen shoppen kannst. Außerdem nimmst du an der Verlosung für unsere Launchparty teil.{% endif %}
+{% if from_home %}Du bekommst ab jetzt Neuheiten von VAINEA und erfährst, wenn der Verkauf startet.{% else %}Du stehst auf der VAINEA Waitinglist. Wir melden uns, bevor es losgeht, damit du vor allen anderen shoppen kannst. Außerdem nimmst du an der Verlosung für unsere Launchparty teil.{% endif %}
 
 VAINEA - vainea.de
 Von der Liste abmelden: {{ unsubscribe_url }}

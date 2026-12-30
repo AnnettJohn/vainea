@@ -2,12 +2,12 @@
 {% set selected = states|selectattr("slug", "equalto", values.get("state"))|first %}
 {% set active = selected or states[0] %}
 
-{% block title %}VAINEA Presale — Wear your state of mind{% endblock %}
+{% block title %}VAINEA Waitinglist — Wear your state of mind{% endblock %}
 {% block head %}
   <meta name="description" content="Trag dich ein und shoppe die erste VAINEA-Kollektion vor allen anderen.">
   <link rel="canonical" href="{{ canonical_url }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="VAINEA Presale — Wear your state of mind">
+  <meta property="og:title" content="VAINEA Waitinglist — Wear your state of mind">
   <meta property="og:description" content="Trag dich ein und shoppe die erste Kollektion vor allen anderen.">
   <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:image" content="{{ request.url_for('static', path='images/presale-share.png') }}">
@@ -18,10 +18,10 @@
 {% block content %}
 {% import "partials/logo.html" as logo %}
 <section class="presale-intro">
-    <p class="eyebrow">Presale · Wear your state of mind</p>
+    <p class="eyebrow">Waitinglist · Wear your state of mind</p>
     <h1 class="h-editorial">Luxus, der sich leicht anfühlt.</h1>
     <p class="presale-lead">Dein Gefühl, deine Farbe, dein Bademantel. Sonnig, frei, sanft oder strahlend: weiches Frottee, lässige Kapuze, Zip statt Knoten und dein State als Akzent. Sportlich, elegant und ganz du. Entdecke unsere neuartige Bademantel-Kollektion.</p>
-    <a class="btn presale-intro-cta" href="#anmelden">Zum Presale anmelden</a>
+    <a class="btn presale-intro-cta" href="#anmelden">Auf die Waitinglist</a>
 </section>
 
 <section class="presale-hero" style="--accent: {{ active.hex_color }}" data-presale-hero>
@@ -41,11 +41,11 @@
     {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
 
     <div class="presale-invite">
-      <p><strong>Melde dich zum Presale an.</strong> Du erfährst zuerst, wenn es losgeht.</p>
+      <p><strong>Trag dich in die Waitinglist ein.</strong> Du erfährst zuerst, wenn es losgeht.</p>
       <p>Mit deiner Registrierung nimmst du automatisch an der Verlosung für unsere Launchparty teil.</p>
     </div>
 
-    <form method="post" action="/presale" class="presale-form">
+    <form method="post" action="/waitinglist" class="presale-form">
       <label class="visually-hidden" for="email">Deine E-Mail-Adresse</label>
       <input class="presale-input" id="email" name="email" type="email" required maxlength="320"
              autocomplete="email" placeholder="Deine E-Mail-Adresse" value="{{ values.get('email', '') }}">
@@ -71,7 +71,7 @@
         <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
 
-      <button class="btn presale-submit" type="submit">Zum Presale anmelden</button>
+      <button class="btn presale-submit" type="submit">Auf die Waitinglist</button>
       <p class="presale-consent">{{ consent_presale }}
         Mehr dazu in der <a href="/legal/datenschutz">Datenschutzerklärung</a>.</p>
     </form>
@@ -110,6 +110,6 @@
     <dt>Wohin liefert ihr?</dt><dd>Nach Deutschland, Österreich und in die Schweiz.</dd>
     <dt>Wie melde ich mich ab?</dt><dd>Mit einem Klick auf den Link in jeder E-Mail.</dd>
   </dl>
-  <p class="presale-back"><a class="btn btn--ghost" href="#anmelden">Zum Presale anmelden</a></p>
+  <p class="presale-back"><a class="btn btn--ghost" href="#anmelden">Auf die Waitinglist</a></p>
 </section>
 {% endblock %}

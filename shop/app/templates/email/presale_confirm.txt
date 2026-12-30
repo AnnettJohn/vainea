@@ -1,6 +1,6 @@
 Ein Klick noch.
 
-Bitte bestätige, dass du {% if from_home %}den VAINEA Newsletter bekommen{% else %}auf die VAINEA Presale-Liste{% endif %} möchtest:
+Bitte bestätige, dass du {% if from_home %}den VAINEA Newsletter bekommen{% else %}auf die VAINEA Waitinglist{% endif %} möchtest:
 {{ confirm_url }}
 
 Der Link ist 14 Tage gültig. Du hast dich nicht angemeldet? Dann ignoriere diese E-Mail, wir schreiben dir nicht weiter und löschen den Eintrag.

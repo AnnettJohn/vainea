@@ -1,4 +1,4 @@
-"""Presale-Liste: Anmeldung, Double-Opt-in, Abmeldung, Löschfrist, Admin."""
+"""Waitinglist (intern "presale"): Anmeldung, Double-Opt-in, Abmeldung, Löschfrist, Admin."""
 
 import email as email_lib
 import re
@@ -27,7 +27,7 @@ async def _clean_presale():
 
 
 async def _signup(client, **data):
-    return await client.post("/presale", data={"email": ADRESSE, **data})
+    return await client.post("/waitinglist", data={"email": ADRESSE, **data})
 
 
 async def _entries() -> list[PresaleSignup]:
@@ -46,7 +46,7 @@ def _link(message: dict, path: str) -> str:
     parsed = email_lib.message_from_string(message["content"])
     text = next(p for p in parsed.walk() if p.get_content_type() == "text/plain")
     body = text.get_payload(decode=True).decode()
-    return re.search(rf"http://testserver(/presale/{path}\?t=\S+)", body).group(1)
+    return re.search(rf"http://testserver(/waitinglist/{path}\?t=\S+)", body).group(1)
 
 
 async def _confirm(client, smtp_messages):
@@ -54,7 +54,7 @@ async def _confirm(client, smtp_messages):
 
 
 async def test_page_has_form_without_navigation_or_cookies(client):
-    response = await client.get("/presale?kanal=Instagram")
+    response = await client.get("/waitinglist?kanal=Instagram")
 
     assert response.status_code == 200
     assert 'name="email"' in response.text
@@ -100,7 +100,7 @@ async def test_confirm_then_choose_size(client, smtp_messages):
     assert entry.confirmed_at is not None
     assert "List-Unsubscribe-Post" in smtp_messages[1]["content"]
 
-    action = re.search(r'action="(/presale/groesse\?t=[^"]+)"', done.text).group(1)
+    action = re.search(r'action="(/waitinglist/groesse\?t=[^"]+)"', done.text).group(1)
     saved = await client.post(action, data={"size": "M"}, follow_redirects=True)
     assert "Gespeichert" in saved.text
     await client.post(action, data={"size": "<script>"})
@@ -195,7 +195,7 @@ async def test_failed_mail_leaves_no_entry(client, monkeypatch):
 
 @pytest.mark.parametrize("path", ["bestaetigen", "dabei", "abmelden"])
 async def test_forged_token_is_rejected(client, path):
-    assert (await client.get(f"/presale/{path}?t=gefaelscht")).status_code == 410
+    assert (await client.get(f"/waitinglist/{path}?t=gefaelscht")).status_code == 410
 
 
 async def test_purge_removes_only_old_unconfirmed_entries():
@@ -247,12 +247,12 @@ async def test_admin_export_contains_only_confirmed(client, db_session):
 async def test_home_form_posts_to_the_list(client):
     response = await client.get("/")
 
-    assert 'action="/presale/newsletter"' in response.text
+    assert 'action="/waitinglist/newsletter"' in response.text
     assert presale.CONSENT_HOME.split()[-1] in response.text
 
 
 async def test_home_signup_needs_confirmation_and_keeps_its_consent(client, smtp_messages):
-    response = await client.post("/presale/newsletter", data={"email": ADRESSE}, headers={"HX-Request": "true"})
+    response = await client.post("/waitinglist/newsletter", data={"email": ADRESSE}, headers={"HX-Request": "true"})
 
     assert response.status_code == 200
     assert "bestätige deine Adresse" in response.text
@@ -272,7 +272,7 @@ async def test_home_signup_adds_newsletter_to_confirmed_presale_entry(client, sm
     await _confirm(client, smtp_messages)
     await _end_cooldown()
 
-    await client.post("/presale/newsletter", data={"email": ADRESSE})
+    await client.post("/waitinglist/newsletter", data={"email": ADRESSE})
     assert (await _entries())[0].newsletter is False
     await _confirm(client, smtp_messages)
 
@@ -282,10 +282,17 @@ async def test_home_signup_adds_newsletter_to_confirmed_presale_entry(client, sm
 
 
 async def test_home_signup_shows_error_and_keeps_the_form(client, smtp_messages):
-    response = await client.post("/presale/newsletter", data={"email": "kaputt"}, headers={"HX-Request": "true"})
+    response = await client.post("/waitinglist/newsletter", data={"email": "kaputt"}, headers={"HX-Request": "true"})
 
     assert response.status_code == 200
     assert 'role="alert"' in response.text
     assert 'name="email"' in response.text
     assert await _entries() == []
     assert smtp_messages == []
+
+
+async def test_alte_presale_adresse_leitet_weiter(client):
+    response = await client.get("/presale/abmelden?t=abc")
+    assert response.status_code == 308
+    assert response.headers["location"] == "/waitinglist/abmelden?t=abc"
+    assert (await client.get("/presale")).headers["location"] == "/waitinglist"

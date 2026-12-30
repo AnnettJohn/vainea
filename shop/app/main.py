@@ -63,6 +63,7 @@ app.include_router(checkout.router)
 app.include_router(account.router)
 app.include_router(legal.router)
 app.include_router(presale.router)
+app.include_router(presale.legacy_router)
 app.include_router(consent.router)
 app.include_router(seo.router)
 

@@ -11,7 +11,7 @@ from app.models.state import State
 
 router = APIRouter()
 
-STATIC_PAGES = ["/", "/shop", "/story", "/presale"]
+STATIC_PAGES = ["/", "/shop", "/story", "/waitinglist"]
 
 
 @router.get("/sitemap.xml")

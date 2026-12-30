@@ -239,12 +239,12 @@ class LegalPageAdmin(ModelView, model=LegalPage):
 
 
 class PresaleSignupAdmin(ModelView, model=PresaleSignup):
-    """Presale-Liste. Einträge entstehen nur über das Formular und sind nicht
+    """Waitinglist (intern "presale"). Einträge entstehen nur über das Formular und sind nicht
     bearbeitbar, sonst wäre der Einwilligungsnachweis wertlos. Löschen geht,
     etwa auf Wunsch der betroffenen Person."""
 
-    name = "Presale-Anmeldung"
-    name_plural = "Presale-Liste"
+    name = "Waitinglist-Anmeldung"
+    name_plural = "Waitinglist"
     icon = "fa-solid fa-envelope-open-text"
     can_create = False
     can_edit = False

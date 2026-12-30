@@ -77,7 +77,7 @@ async def send_presale_confirm_email(to: str, confirm_url: str, from_home: bool 
         to,
         "Bitte bestätige deine Anmeldung zum VAINEA Newsletter"
         if from_home
-        else "Bitte bestätige deinen Platz auf der VAINEA Presale-Liste",
+        else "Bitte bestätige deinen Platz auf der VAINEA Waitinglist",
         {"confirm_url": confirm_url, "from_home": from_home},
     )
 
@@ -86,7 +86,7 @@ async def send_presale_welcome_email(to: str, unsubscribe_url: str, from_home: b
     await _send_presale_email(
         "presale_welcome",
         to,
-        "Willkommen beim VAINEA Newsletter" if from_home else "Du stehst auf der VAINEA Presale-Liste",
+        "Willkommen beim VAINEA Newsletter" if from_home else "Du stehst auf der VAINEA Waitinglist",
         {"unsubscribe_url": unsubscribe_url, "from_home": from_home},
         # Abmelde-Knopf direkt im Mailprogramm (RFC 8058).
         headers={

@@ -275,33 +275,33 @@ eine originalgetreu nachgebaute Laufzeitumgebung (kein Docker in dieser
 Sandbox verfügbar) sowie mit einem echten, validierten Caddy-Reverse-Proxy
 verifiziert.
 
-## Presale-Liste
+## Waitinglist
 
-`/presale` sammelt Adressen mit Double-Opt-in. `?kanal=instagram` am Link
+`/waitinglist` sammelt Adressen mit Double-Opt-in. `?kanal=instagram` am Link
 wird mitgespeichert. Das Newsletter-Formular der Startseite trägt in dieselbe
-Liste ein (Kanal `startseite`, Newsletter = Ja). Im Admin unter "Presale-Liste" lassen sich Einträge
+Liste ein (Kanal `startseite`, Newsletter = Ja). Im Admin unter "Waitinglist" lassen sich Einträge
 filtern und löschen; der CSV-Export enthält nur bestätigte Adressen.
 Unbestätigte Anmeldungen löscht die App nach 14 Tagen selbst. Die Löschung
-reiner Presale-Adressen (Newsletter = Nein) drei Monate nach dem Presale
+reiner Waitinglist-Adressen (Newsletter = Nein) drei Monate nach dem Waitinglist
 passiert von Hand.
 
 ### Vor dem Livegang
 
 1. **Passwortschutz öffnen.** In der Datei unter `caddy-extra/` auf dem Server
-   den `basic_auth`-Block auf alles außer dem Presale beschränken:
+   den `basic_auth`-Block auf alles außer dem Waitinglist beschränken:
 
    ```
-   @geschuetzt not path /presale /presale/* /static/* /legal/impressum /legal/datenschutz /consent
+   @geschuetzt not path /waitinglist /waitinglist/* /presale /presale/* /static/* /legal/impressum /legal/datenschutz /consent
    basic_auth @geschuetzt {
        # bisherige Zeile mit Benutzer und Passwort-Hash
    }
    ```
 
    Danach `docker compose restart caddy` und in einem privaten Fenster prüfen:
-   `/presale` öffnet ohne Passwort, `/` und `/admin` fragen weiterhin danach.
+   `/waitinglist` öffnet ohne Passwort, `/` und `/admin` fragen weiterhin danach.
 2. **Rechtstexte.** Im Admin Impressum und Datenschutz ausfüllen und
    veröffentlichen. Der Seed überschreibt vorhandene Texte nicht: Den Abschnitt
-   "Presale-Liste und Newsletter" aus `scripts/legal_texts.py` von Hand in den
+   "Waitinglist und Newsletter" aus `scripts/legal_texts.py` von Hand in den
    Datenschutztext übernehmen.
 3. **Mailversand.** SMTP-Zugang prüfen und eine echte Anmeldung bei Gmail, GMX
    und Outlook durchspielen.

@@ -1,4 +1,4 @@
-"""Presale-Liste: Anmeldung mit Double-Opt-in, Bestätigung, Abmeldung.
+"""Waitinglist (intern "presale"): Anmeldung mit Double-Opt-in, Bestätigung, Abmeldung.
 
 Die Links in den E-Mails tragen signierte Tokens statt gespeicherter
 Zufallswerte. Sie lassen sich nicht fälschen, der Bestätigungslink läuft von
@@ -36,15 +36,15 @@ SIZES = ["XS", "S", "M", "L", "XL"]
 # Wortlaut der Einwilligung. Formular und gespeicherter Nachweis nutzen
 # dieselben Konstanten, damit beide nicht auseinanderlaufen.
 CONSENT_PRESALE = (
-    "Mit dem Absenden willigst du ein, dass VAINEA dir E-Mails zum Presale und eine mögliche "
+    "Mit dem Absenden willigst du ein, dass VAINEA dir E-Mails zur Waitinglist und eine mögliche "
     "Einladung zur Launchparty schickt. "
     "Du kannst dich jederzeit über den Link in jeder E-Mail abmelden."
 )
-CONSENT_NEWSLETTER = "Schickt mir auch nach dem Presale Neuheiten per E-Mail."
+CONSENT_NEWSLETTER = "Schickt mir auch über die Waitinglist hinaus Neuheiten per E-Mail."
 # Formular auf der Startseite: ein Feld, eine Einwilligung für beides.
 CONSENT_HOME = (
-    "Mit dem Absenden willigst du ein, dass VAINEA dir E-Mails zu Neuheiten und zum "
-    "Presale schickt. Du kannst dich jederzeit über den Link in jeder E-Mail abmelden."
+    "Mit dem Absenden willigst du ein, dass VAINEA dir E-Mails zu Neuheiten und zur "
+    "Waitinglist schickt. Du kannst dich jederzeit über den Link in jeder E-Mail abmelden."
 )
 CHANNEL_HOME = "startseite"
 
