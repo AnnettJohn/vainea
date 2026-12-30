@@ -1,0 +1,54 @@
+{% extends "presale_base.html" %}
+{% block content %}
+<section class="presale-message">
+  {% if step == "check_mail" %}
+    <h1 class="h-editorial">Fast geschafft.</h1>
+    <p>Wir haben dir eine E-Mail geschickt. Bestätige dort deine Adresse, dann bist du dabei.</p>
+    <p class="presale-note">Nichts angekommen? Schau auch im Spam-Ordner nach.</p>
+
+  {% elif step == "confirm" %}
+    <h1 class="h-editorial">Ein Klick noch.</h1>
+    <p>Bestätige, dass du {% if from_home %}den Newsletter bekommen{% else %}auf die Presale-Liste{% endif %} möchtest.</p>
+    <form method="post" action="/presale/bestaetigen?t={{ token|urlencode }}">
+      <button class="btn" type="submit">Anmeldung bestätigen</button>
+    </form>
+
+  {% elif step == "done" %}
+    <h1 class="h-editorial">Du bist dabei.</h1>
+    <p>{% if from_home %}Neuheiten kommen ab jetzt per E-Mail.{% else %}Wir melden uns, bevor es losgeht.{% endif %}</p>
+    <form method="post" action="/presale/groesse?t={{ token|urlencode }}">
+      <fieldset class="presale-states presale-sizes">
+        <legend>Welche Größe trägst du? <span>(freiwillig)</span></legend>
+        {% for size in sizes %}
+        <label><input type="radio" name="size" value="{{ size }}" required
+                      {% if size == selected_size %}checked{% endif %}><span>{{ size }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <button class="btn" type="submit">Größe speichern</button>
+    </form>
+    {% if saved %}<p class="presale-note" role="status">Gespeichert. Danke dir!</p>{% endif %}
+
+  {% elif step == "unsubscribe" %}
+    <h1 class="h-editorial">Abmelden?</h1>
+    <p>Du bekommst dann keine E-Mails mehr von uns zum Presale und keine Neuheiten.</p>
+    <form method="post" action="/presale/abmelden?t={{ token|urlencode }}">
+      <button class="btn" type="submit">Jetzt abmelden</button>
+    </form>
+
+  {% elif step == "unsubscribed" %}
+    <h1 class="h-editorial">Du bist abgemeldet.</h1>
+    <p>Wir schreiben dir nicht mehr. Du kannst dich jederzeit neu eintragen.</p>
+    <p><a class="btn btn--ghost" href="/presale">Zur Anmeldung</a></p>
+
+  {% elif step == "newsletter_error" %}
+    <h1 class="h-editorial">Das hat nicht geklappt.</h1>
+    <p role="alert">{{ error }}</p>
+    <p><a class="btn" href="/">Zurück zur Startseite</a></p>
+
+  {% else %}
+    <h1 class="h-editorial">Dieser Link ist nicht mehr gültig.</h1>
+    <p>Trag dich einfach noch einmal ein.</p>
+    <p><a class="btn" href="/presale">Zur Anmeldung</a></p>
+  {% endif %}
+</section>
+{% endblock %}

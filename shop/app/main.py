@@ -1,3 +1,5 @@
+import asyncio
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -6,6 +8,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app.admin import register_admin
 from app.core.config import get_settings
+from app.core.presale import purge_loop
 from app.core.users import auth_backend, fastapi_users
 from app.db.session import engine
 from app.routers import (
@@ -15,6 +18,7 @@ from app.routers import (
     consent,
     home,
     legal,
+    presale,
     products,
     seo,
     shop,
@@ -25,7 +29,15 @@ from app.schemas.user import UserCreate, UserRead, UserUpdate
 
 settings = get_settings()
 
-app = FastAPI(title="VAINEA")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    purge = asyncio.create_task(purge_loop())
+    yield
+    purge.cancel()
+
+
+app = FastAPI(title="VAINEA", lifespan=lifespan)
 
 app.add_middleware(SessionMiddleware, secret_key=settings.admin_session_secret)
 
@@ -50,6 +62,7 @@ app.include_router(cart.router)
 app.include_router(checkout.router)
 app.include_router(account.router)
 app.include_router(legal.router)
+app.include_router(presale.router)
 app.include_router(consent.router)
 app.include_router(seo.router)
 

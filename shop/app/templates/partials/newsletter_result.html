@@ -1,0 +1,6 @@
+{% if error %}
+<p class="newsletter-error" role="alert">{{ error }}</p>
+{% include "partials/newsletter_form.html" %}
+{% else %}
+<p class="newsletter-success" role="status">Fast geschafft. Bitte bestätige deine Adresse über den Link in unserer E-Mail.</p>
+{% endif %}

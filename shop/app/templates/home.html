@@ -152,7 +152,7 @@
 <section class="section">
   <div class="wrap">
     <div class="quiz-box" data-quiz>
-      <div class="eyebrow" style="color:rgba(251,250,247,.55)">Find your state</div>
+      <div class="eyebrow" style="color:rgba(251,250,245,.55)">Find your state</div>
       <h2 class="h-editorial" style="font-style:italic">How do you want to feel today?</h2>
       <div class="mood-row">
         {% for label, state_slug in quiz_moods %}
@@ -165,7 +165,7 @@
       <div class="quiz-result" data-quiz-result="{{ state_slug }}" hidden>
         <div class="eyebrow" style="color: {{ s.hex_color }}">{{ s.num }} — {{ s.name }}</div>
         <div class="quiz-result-line">{{ s.brand_line }}</div>
-        <div style="font-size:.85rem;color:rgba(251,250,247,.7)">{{ s.mood_text }}</div>
+        <div style="font-size:.85rem;color:rgba(251,250,245,.7)">{{ s.mood_text }}</div>
         <div class="quiz-mini-row">
           {% for p in quiz_products_by_state[state_slug] %}
           <a class="quiz-mini-card" href="/products/{{ p.slug }}">
@@ -213,11 +213,9 @@
   <div class="wrap newsletter">
     <div class="eyebrow">New drops. New colors. New escapes.</div>
     <h2 class="h-editorial">Bleibe mit unserem Newsletter auf dem Laufenden.</h2>
-    <form class="newsletter-form" data-newsletter-form>
-      <input type="email" required placeholder="Your email" data-newsletter-input>
-      <button class="btn" type="submit">Join VAINEA</button>
-    </form>
-    <p class="newsletter-success" data-newsletter-success hidden>You&#39;re on the list. Welcome to VAINEA.</p>
+    <div id="newsletter-box">
+      {% include "partials/newsletter_form.html" %}
+    </div>
   </div>
 </section>
 

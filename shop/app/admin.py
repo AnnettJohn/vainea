@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from sqladmin import Admin, ModelView
-from sqladmin.filters import AllUniqueStringValuesFilter, StaticValuesFilter
+from sqladmin.filters import AllUniqueStringValuesFilter, BooleanFilter, StaticValuesFilter
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.core.admin_auth import AdminAuth
@@ -9,11 +10,18 @@ from app.core.legal import find_placeholders
 from app.models.discount import DiscountCode
 from app.models.legal import LegalPage
 from app.models.order import Order, OrderItem, OrderStatus
+from app.models.presale import PresaleSignup, PresaleStatus
 from app.models.product import Product, ProductImage, ProductSize, ProductStatus
 from app.models.shipping import ShippingRate, ShippingZone
 from app.models.state import State
 
 settings = get_settings()
+
+PRESALE_STATUS_LABELS = {
+    PresaleStatus.PENDING: "unbestätigt",
+    PresaleStatus.CONFIRMED: "bestätigt",
+    PresaleStatus.UNSUBSCRIBED: "abgemeldet",
+}
 
 
 class StateAdmin(ModelView, model=State):
@@ -230,7 +238,75 @@ class LegalPageAdmin(ModelView, model=LegalPage):
             )
 
 
+class PresaleSignupAdmin(ModelView, model=PresaleSignup):
+    """Presale-Liste. Einträge entstehen nur über das Formular und sind nicht
+    bearbeitbar, sonst wäre der Einwilligungsnachweis wertlos. Löschen geht,
+    etwa auf Wunsch der betroffenen Person."""
+
+    name = "Presale-Anmeldung"
+    name_plural = "Presale-Liste"
+    icon = "fa-solid fa-envelope-open-text"
+    can_create = False
+    can_edit = False
+    column_list = [
+        PresaleSignup.email,
+        PresaleSignup.status,
+        PresaleSignup.state_slug,
+        PresaleSignup.size,
+        PresaleSignup.channel,
+        PresaleSignup.newsletter,
+        PresaleSignup.signed_up_at,
+        PresaleSignup.confirmed_at,
+    ]
+    column_labels = {
+        PresaleSignup.email: "E-Mail",
+        PresaleSignup.status: "Status",
+        PresaleSignup.state_slug: "State",
+        PresaleSignup.size: "Größe",
+        PresaleSignup.channel: "Kanal",
+        PresaleSignup.newsletter: "Newsletter",
+        PresaleSignup.consent_text: "Einwilligung",
+        PresaleSignup.signed_up_at: "Angemeldet",
+        PresaleSignup.last_mail_at: "Letzte Mail",
+        PresaleSignup.confirmed_at: "Bestätigt",
+        PresaleSignup.unsubscribed_at: "Abgemeldet",
+    }
+    column_formatters = {PresaleSignup.status: lambda m, a: PRESALE_STATUS_LABELS[m.status]}
+    column_searchable_list = [PresaleSignup.email]
+    column_sortable_list = [PresaleSignup.email, PresaleSignup.signed_up_at, PresaleSignup.confirmed_at]
+    column_default_sort = [(PresaleSignup.signed_up_at, True)]
+    column_filters = [
+        StaticValuesFilter(
+            PresaleSignup.status, values=[(s.name, label) for s, label in PRESALE_STATUS_LABELS.items()], title="Status"
+        ),
+        AllUniqueStringValuesFilter(PresaleSignup.state_slug, title="State"),
+        AllUniqueStringValuesFilter(PresaleSignup.channel, title="Kanal"),
+        BooleanFilter(PresaleSignup.newsletter, title="Newsletter"),
+    ]
+    column_export_list = [
+        PresaleSignup.email,
+        PresaleSignup.state_slug,
+        PresaleSignup.size,
+        PresaleSignup.channel,
+        PresaleSignup.newsletter,
+        PresaleSignup.confirmed_at,
+    ]
+    export_types = ["csv"]
+
+    async def get_model_objects(self, request, limit=0):
+        """Der Export enthält nur bestätigte Adressen: Die Datei geht an den
+        Versanddienst, und alle anderen dürfen nicht angeschrieben werden."""
+        stmt = (
+            select(PresaleSignup)
+            .where(PresaleSignup.status == PresaleStatus.CONFIRMED)
+            .order_by(PresaleSignup.confirmed_at)
+            .limit(limit or None)
+        )
+        return await self._run_query(stmt)
+
+
 ADMIN_VIEWS: list[type[ModelView]] = [
+    PresaleSignupAdmin,
     StateAdmin,
     ProductAdmin,
     ProductImageAdmin,

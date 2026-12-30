@@ -1,0 +1,71 @@
+/* Presale-Seiten. Farben, Schriften und Buttons kommen aus site.css. */
+body.presale{padding-top:0;}
+.presale-header{display:flex;justify-content:center;padding:22px 20px;}
+.presale-footer{display:flex;justify-content:center;gap:24px;padding:28px 20px 40px;
+  border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-50);}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+
+.presale-hero{position:relative;display:flex;align-items:center;min-height:calc(100svh - 72px);
+  padding:40px var(--gutter);}
+.presale-slide{position:absolute;inset:0;background-size:cover;opacity:0;transition:opacity .5s ease;}
+.presale-slide.is-active{opacity:1;}
+.presale-card{position:relative;width:100%;max-width:460px;background:var(--soft-white);
+  border-radius:var(--radius);border-top:6px solid var(--accent);padding:30px clamp(20px,4vw,34px);
+  box-shadow:0 30px 60px -30px rgba(37,37,37,.5);scroll-margin-top:20px;}
+.presale-card h1{font-size:clamp(2.1rem,4vw,3rem);margin-top:8px;}
+.presale-lead{margin-top:10px;color:var(--ink-70);line-height:1.5;}
+
+.presale-form{display:flex;flex-direction:column;gap:16px;margin-top:20px;}
+.presale-input{width:100%;padding:14px 16px;border:1px solid var(--ink-30);border-radius:var(--radius);
+  background:var(--soft-white);color:var(--ink);font-size:1rem;}
+.presale-input:focus{outline:2px solid var(--ink);outline-offset:1px;}
+.presale-submit{justify-content:center;width:100%;}
+.presale-check{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;line-height:1.45;cursor:pointer;}
+.presale-check input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--ink);}
+.presale-consent{font-size:.74rem;line-height:1.5;color:var(--ink-50);}
+.presale-consent a{text-decoration:underline;}
+.presale-trap{position:absolute;left:-10000px;}
+
+.presale-states{border:0;margin:0;padding:0;display:flex;gap:8px;min-width:0;}
+.presale-states legend{padding:0;margin-bottom:8px;font-size:.84rem;font-weight:600;}
+.presale-states legend span{font-weight:400;color:var(--ink-50);}
+.presale-states label{flex:1;position:relative;cursor:pointer;}
+.presale-states input{position:absolute;opacity:0;}
+.presale-states label span{display:block;text-align:center;padding:10px 4px;border:1px solid var(--line);
+  border-bottom:3px solid var(--chip, var(--line));border-radius:var(--radius);
+  font-size:.74rem;font-weight:700;letter-spacing:.06em;}
+.presale-states input:checked + span{border-color:var(--ink);background:var(--vanilla);
+  border-bottom-color:var(--chip, var(--ink));}
+.presale-states input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px;}
+
+.presale-section{padding:var(--gap-lg) var(--gutter);text-align:center;}
+.presale-section h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:32px;}
+.presale-steps,.presale-moods{list-style:none;display:grid;gap:28px;max-width:900px;margin:0 auto;padding:0;}
+.presale-steps{grid-template-columns:repeat(3,1fr);}
+.presale-steps b{font-family:var(--serif);font-size:2rem;font-weight:500;}
+.presale-steps p,.presale-moods p{margin-top:6px;font-size:.86rem;line-height:1.5;color:var(--ink-70);}
+.presale-moods{grid-template-columns:repeat(4,1fr);}
+.presale-moods img{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 14px;}
+.presale-moods h3{display:inline-block;border-bottom:3px solid var(--chip);letter-spacing:.08em;font-size:.95rem;}
+.presale-faq{max-width:560px;margin:0 auto;text-align:left;}
+.presale-faq dt{font-weight:700;padding-top:18px;border-top:1px solid var(--line);}
+.presale-faq dd{margin:6px 0 18px;color:var(--ink-70);line-height:1.55;}
+.presale-back{margin-top:28px;}
+
+.presale-message{max-width:460px;margin:0 auto;padding:clamp(40px,10vh,110px) var(--gutter);
+  min-height:calc(100svh - 170px);text-align:center;}
+.presale-message h1{font-size:clamp(2rem,6vw,2.8rem);}
+.presale-message p{margin-top:16px;line-height:1.55;color:var(--ink-70);}
+.presale-message form{margin-top:28px;}
+.presale-sizes{justify-content:center;margin-bottom:18px;}
+.presale-sizes legend{margin-inline:auto;}
+.presale-note{font-size:.82rem;}
+
+@media (max-width:720px){
+  .presale-header{padding:16px 20px;}
+  .presale-hero{display:flow-root;min-height:0;padding:0;}
+  .presale-slide{bottom:auto;height:38svh;}
+  .presale-card{max-width:none;margin-top:26svh;border-radius:16px 16px 0 0;box-shadow:none;}
+  .presale-steps{grid-template-columns:1fr;}
+  .presale-moods{grid-template-columns:repeat(2,1fr);}
+}

@@ -198,6 +198,14 @@ Für die Zahlungsabwicklung nutzen wir den Zahlungsdienstleister Mollie B.V., Ke
 
 Bei Einlösung eines Rabattcodes verarbeiten wir den verwendeten Code sowie die zugehörige Bestellung, um die Gültigkeit und Nutzungshäufigkeit zu prüfen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
 
+## Presale-Liste und Newsletter
+
+Wenn du dich unter /presale oder über das Newsletter-Formular der Startseite einträgst (dort gilt eine Einwilligung für Neuheiten und Presale), verarbeiten wir deine E-Mail-Adresse, um dich zum Presale einzuladen. Freiwillig kannst du deinen Lieblings-State und deine Größe angeben. Wir speichern außerdem den Kanal, über den du auf die Seite gekommen bist, die Zeitpunkte von Anmeldung und Bestätigung sowie den Wortlaut deiner Einwilligung. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Neuheiten über den Presale hinaus schicken wir dir nur, wenn du das gesondert angekreuzt hast.
+
+Du wirst erst angeschrieben, nachdem du deine Adresse über den Link in unserer E-Mail bestätigt hast. Unbestätigte Anmeldungen löschen wir nach 14 Tagen. Deine Einwilligung kannst du jederzeit über den Abmeldelink in jeder E-Mail widerrufen. Adressen ohne Newsletter-Einwilligung löschen wir drei Monate nach Ende des Presales.
+
+[RECHTLICH PRÜFEN: Speicherdauer abgemeldeter Adressen festlegen; eingesetzten Newsletter-Dienst als Auftragsverarbeiter benennen.]
+
 ## 6. Empfänger und Weitergabe
 
 Zur Vertragsabwicklung geben wir Daten an folgende Empfänger weiter: den Zahlungsdienstleister Mollie, mit dem Versand beauftragte Logistikunternehmen (für Lieferungen nach Deutschland, Österreich und in die Schweiz) sowie ggf. Steuerberatung und Hosting-Dienstleister. [Empfänger konkret benennen.]

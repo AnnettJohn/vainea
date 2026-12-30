@@ -15,8 +15,8 @@ async def test_sitemap_is_valid_xml_with_expected_urls(client):
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [el.find("s:loc", ns).text for el in root.findall("s:url", ns)]
 
-    # 3 statische Seiten + 4 States + 24 Produkte
-    assert len(urls) == 31
+    # 4 statische Seiten + 4 States + 24 Produkte
+    assert len(urls) == 32
     assert any(u.endswith("/states/sun") for u in urls)
     assert any(u.endswith("/products/sun-mono-robe") for u in urls)
 

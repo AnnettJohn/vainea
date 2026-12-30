@@ -1,4 +1,4 @@
-{% import "partials/icons.html" as ico %}<!doctype html>
+{% import "partials/icons.html" as ico %}{% import "partials/logo.html" as logo %}<!doctype html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -6,18 +6,19 @@
   <title>{{ page_title or "VAINEA" }}</title>
   <meta name="description" content="{{ page_description or 'WEAR YOUR STATE OF MIND — VAINEA D2C Resort- & Spa-Wear.' }}">
   {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/css/fonts.css">
   <link rel="stylesheet" href="/static/css/site.css">
-  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <script src="/static/js/vendor/htmx-1.9.12.min.js"></script>
   <script src="/static/js/site.js" defer></script>
   {% block extra_head %}{% endblock %}
 </head>
 <body{% block body_attrs %}{% endblock %}>
   <header class="site-header" id="siteHeader">
     <div class="wrap header-row">
-      <a class="logo" href="/" aria-label="VAINEA — zur Startseite">{{ ico.logo_mark() }}VAINEA</a>
+      <a class="logo" href="/" aria-label="VAINEA — zur Startseite">{{ logo.wordmark() }}</a>
 
       <nav class="nav-main">
         <button type="button" data-menu-toggle="shop">Shop</button>
@@ -95,8 +96,8 @@
   <footer class="footer">
     <div class="wrap footer-grid">
       <div>
-        <div class="logo" style="color:var(--soft-white)">{{ ico.logo_mark() }}VAINEA</div>
-        <p style="margin-top:16px;font-size:.85rem;color:rgba(251,250,247,.6);max-width:28ch">Wear your state of mind. Mediterranean resort, modern spa, fashion editorial.</p>
+        <div class="logo" style="color:var(--soft-white)">{{ logo.wordmark_ref() }}</div>
+        <p style="margin-top:16px;font-size:.85rem;color:rgba(251,250,245,.6);max-width:28ch">Wear your state of mind. Mediterranean resort, modern spa, fashion editorial.</p>
         <div class="footer-social">
           <a href="#" aria-label="VAINEA on Instagram">{{ ico.icon("instagram", 18) }}</a>
           <a href="#" aria-label="VAINEA on Pinterest">{{ ico.icon("pinterest", 18) }}</a>

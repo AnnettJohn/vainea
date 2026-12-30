@@ -1,6 +1,5 @@
 /* Homepage-Interaktionen aus dem Click-Dummy: Hero-State-Wechsel
-   (updateHeroVisual inkl. Swipe), Shop-the-Look-Hotspots, Find-your-State-Quiz
-   und das Newsletter-Formular. */
+   (updateHeroVisual inkl. Swipe), Shop-the-Look-Hotspots, Find-your-State-Quiz. */
 (function () {
   "use strict";
 
@@ -120,17 +119,6 @@
         });
         quiz.style.setProperty("--accent", btn.dataset.quizHex);
       });
-    });
-  }
-
-  /* ---------- Newsletter ---------- */
-  var newsletterForm = document.querySelector("[data-newsletter-form]");
-  if (newsletterForm) {
-    newsletterForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var success = document.querySelector("[data-newsletter-success]");
-      newsletterForm.hidden = true;
-      if (success) success.hidden = false;
     });
   }
 })();

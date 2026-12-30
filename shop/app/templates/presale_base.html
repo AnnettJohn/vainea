@@ -1,0 +1,25 @@
+{#- Schlanker Rahmen ohne Navigation, Warenkorb und Cookie-Banner: Die Presale-
+    Seiten haben nur eine Aufgabe und setzen selbst keine Cookies. -#}
+{% import "partials/logo.html" as logo %}<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}VAINEA Presale{% endblock %}</title>
+  <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/css/fonts.css">
+  <link rel="stylesheet" href="/static/css/site.css">
+  <link rel="stylesheet" href="/static/css/presale.css">
+  {% block head %}<meta name="robots" content="noindex">{% endblock %}
+</head>
+<body class="presale">
+  <header class="presale-header"><span class="logo">{{ logo.wordmark() }}</span></header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="presale-footer">
+    <a href="/legal/impressum">Impressum</a>
+    <a href="/legal/datenschutz">Datenschutz</a>
+  </footer>
+</body>
+</html>

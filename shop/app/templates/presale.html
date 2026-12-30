@@ -1,0 +1,97 @@
+{% extends "presale_base.html" %}
+{% set selected = states|selectattr("slug", "equalto", values.get("state"))|first %}
+{% set active = selected or states[0] %}
+
+{% block title %}VAINEA Presale — Wear your state of mind{% endblock %}
+{% block head %}
+  <meta name="description" content="Trag dich ein und shoppe die erste VAINEA-Kollektion vor allen anderen.">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VAINEA Presale — Wear your state of mind">
+  <meta property="og:description" content="Trag dich ein und shoppe die erste Kollektion vor allen anderen.">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ request.url_for('static', path='images/hero-sun.jpg') }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/static/js/presale.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<section class="presale-hero" style="--accent: {{ active.hex_color }}" data-presale-hero>
+  {% for s in states %}
+  <div class="presale-slide{% if s.slug == active.slug %} is-active{% endif %}" data-slide="{{ s.slug }}"
+       style="background-image:url('{{ s.hero_image_url }}');background-position:{{ s.hero_image_position }}"></div>
+  {% endfor %}
+
+  <div class="presale-card" id="anmelden">
+    <p class="eyebrow">Presale</p>
+    <h1 class="h-editorial">Wear your state of mind.</h1>
+    <p class="presale-lead">Trag dich ein und shoppe unsere erste Kollektion vor allen anderen.</p>
+
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+
+    <form method="post" action="/presale" class="presale-form">
+      <label class="visually-hidden" for="email">Deine E-Mail-Adresse</label>
+      <input class="presale-input" id="email" name="email" type="email" required maxlength="320"
+             autocomplete="email" placeholder="Deine E-Mail-Adresse" value="{{ values.get('email', '') }}">
+
+      <fieldset class="presale-states">
+        <legend>Welcher State bist du? <span>(freiwillig)</span></legend>
+        {% for s in states %}
+        <label style="--chip: {{ s.hex_color }}">
+          <input type="radio" name="state" value="{{ s.slug }}" data-hex="{{ s.hex_color }}"
+                 {% if selected and s.slug == selected.slug %}checked{% endif %}>
+          <span>{{ s.name }}</span>
+        </label>
+        {% endfor %}
+      </fieldset>
+
+      <label class="presale-check">
+        <input type="checkbox" name="newsletter" value="true" {% if values.get("newsletter") %}checked{% endif %}>
+        <span>{{ consent_newsletter }}</span>
+      </label>
+
+      <input type="hidden" name="channel" value="{{ values.get('channel', '') }}">
+      <div class="presale-trap" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <button class="btn presale-submit" type="submit">Auf die Liste</button>
+      <p class="presale-consent">{{ consent_presale }}
+        Mehr dazu in der <a href="/legal/datenschutz">Datenschutzerklärung</a>.</p>
+    </form>
+  </div>
+</section>
+
+<section class="presale-section">
+  <h2 class="h-editorial">So bist du dabei</h2>
+  <ol class="presale-steps">
+    <li><b>1</b><h3>Eintragen</h3><p>Deine E-Mail-Adresse genügt.</p></li>
+    <li><b>2</b><h3>Bestätigen</h3><p>Klick auf den Link in unserer E-Mail.</p></li>
+    <li><b>3</b><h3>Zuerst shoppen</h3><p>Wir melden uns, bevor es losgeht.</p></li>
+  </ol>
+</section>
+
+<section class="presale-section bg-vanilla">
+  <h2 class="h-editorial">Vier Farben, vier Stimmungen</h2>
+  <ul class="presale-moods">
+    {% for s in states %}
+    <li>
+      {% if s.circle_image_url %}<img src="{{ s.circle_image_url }}" alt="" loading="lazy">{% endif %}
+      <h3 style="--chip: {{ s.hex_color }}">{{ s.name }}</h3>
+      <p>{{ s.mood_text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="presale-section">
+  <h2 class="h-editorial">Kurz erklärt</h2>
+  <dl class="presale-faq">
+    <dt>Wann geht es los?</dt><dd>Den Termin erfährst du zuerst per E-Mail.</dd>
+    <dt>Muss ich etwas kaufen?</dt><dd>Nein. Die Anmeldung ist kostenlos und verpflichtet dich zu nichts.</dd>
+    <dt>Wohin liefert ihr?</dt><dd>Nach Deutschland, Österreich und in die Schweiz.</dd>
+    <dt>Wie melde ich mich ab?</dt><dd>Mit einem Klick auf den Link in jeder E-Mail.</dd>
+  </dl>
+  <p class="presale-back"><a class="btn btn--ghost" href="#anmelden">Auf die Liste</a></p>
+</section>
+{% endblock %}
