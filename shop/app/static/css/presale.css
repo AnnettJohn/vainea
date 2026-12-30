@@ -7,7 +7,7 @@ body.presale{padding-top:0;}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 
 .presale-intro{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) 24px clamp(32px,4vw,52px);text-align:center;}
-.presale-intro h1{font-size:clamp(2rem,4.6vw,3.6rem);margin-top:12px;}
+.presale-intro h1{font-size:clamp(2rem,4.6vw,3.6rem);margin-top:16px;}
 .presale-intro .presale-lead{max-width:62ch;margin:18px auto 0;text-wrap:pretty;}
 .presale-intro-cta{margin-top:24px;}
 
