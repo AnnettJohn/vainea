@@ -43,7 +43,7 @@
   {% elif step == "newsletter_error" %}
     <h1 class="h-editorial">Das hat nicht geklappt.</h1>
     <p role="alert">{{ error }}</p>
-    <p><a class="btn" href="/">Zurück zur Startseite</a></p>
+    {% if shop_live %}<p><a class="btn" href="/">Zurück zur Startseite</a></p>{% else %}<p><a class="btn" href="/waitinglist">Zurück zur Waitinglist</a></p>{% endif %}
 
   {% else %}
     <h1 class="h-editorial">Dieser Link ist nicht mehr gültig.</h1>

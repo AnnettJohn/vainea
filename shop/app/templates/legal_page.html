@@ -1,5 +1,7 @@
-{% extends "base.html" %}
+{% extends "base.html" if shop_live else "presale_base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
 {% block content %}
+{% if shop_live %}
 <div class="wrap">
   <div class="breadcrumb">
     <a class="crumb" href="/">Home</a>
@@ -7,6 +9,7 @@
     <span class="current">{{ seite.title }}</span>
   </div>
 </div>
+{% endif %}
 
 <section class="section section--tight">
   <div class="wrap">
@@ -21,6 +24,7 @@
       <p>Bei Fragen zu {{ seite.title }} wende dich bitte direkt an uns.</p>
     </div>
     {% endif %}
+    {% if not shop_live %}<p class="presale-back"><a class="btn btn--ghost" href="/waitinglist">Zurück zur Waitinglist</a></p>{% endif %}
   </div>
 </section>
 {% endblock %}

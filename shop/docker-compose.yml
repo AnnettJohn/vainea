@@ -35,6 +35,7 @@ services:
       SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL}
       SMTP_FROM_NAME: ${SMTP_FROM_NAME}
       ENVIRONMENT: production
+      SHOP_LIVE: ${SHOP_LIVE:-false}
       # Seed beim Start abschalten, sobald der Katalog vollständig im Admin
       # gepflegt wird (er überschreibt zwar nichts, ist dann aber überflüssig).
       SKIP_SEED: ${SKIP_SEED:-0}

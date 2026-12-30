@@ -2,6 +2,8 @@ from pathlib import Path
 
 from fastapi.templating import Jinja2Templates
 
+from app.core.config import get_settings
+
 TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates"
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
@@ -21,3 +23,4 @@ def sort_sizes(sizes):
 
 
 templates.env.filters["sort_sizes"] = sort_sizes
+templates.env.globals["shop_live"] = get_settings().shop_live

@@ -109,3 +109,7 @@ body.presale{padding-top:0;}
   .presale-steps{grid-template-columns:1fr;}
   .presale-moods{grid-template-columns:repeat(2,1fr);}
 }
+
+/* Rechtsseiten im schlanken Rahmen: lange Wörter dürfen nicht überlaufen. */
+.presale .section-head h2{font-size:clamp(1.3rem,6vw,2.2rem);}
+.presale .legal-body{margin-inline:auto;overflow-wrap:anywhere;hyphens:auto;}

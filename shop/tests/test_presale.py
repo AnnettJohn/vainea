@@ -296,3 +296,10 @@ async def test_alte_presale_adresse_leitet_weiter(client):
     assert response.status_code == 308
     assert response.headers["location"] == "/waitinglist/abmelden?t=abc"
     assert (await client.get("/presale")).headers["location"] == "/waitinglist"
+
+
+async def test_rechtsseiten_ohne_wege_in_den_shop_solange_er_nicht_live_ist(client):
+    html = (await client.get("/legal/impressum")).text
+    assert "presale-header" in html
+    assert 'id="siteHeader"' not in html and 'class="footer"' not in html
+    assert 'href="/"' not in html and 'href="/shop"' not in html

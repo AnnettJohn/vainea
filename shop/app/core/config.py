@@ -50,6 +50,10 @@ class Settings(BaseSettings):
 
     environment: str = "development"
 
+    # Solange der Shop nicht live ist, zeigen die Rechtsseiten den schlanken
+    # Rahmen der Waitinglist ohne Wege in den Shop. Zum Start: SHOP_LIVE=true.
+    shop_live: bool = False
+
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
