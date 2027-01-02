@@ -58,3 +58,7 @@ vainea.de, www.vainea.de {
 # 	}
 # 	reverse_proxy app:8000
 # }
+
+# Weitere Anwendungen auf demselben Server: je eine eigene Datei mit eigenem Block, nur auf dem
+# Server. Ohne passende Datei passiert nichts.
+import /etc/caddy/extra/*.caddy

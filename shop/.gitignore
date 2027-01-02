@@ -12,6 +12,7 @@ backups/
 
 # Caddy-Ergänzungen enthalten Zugangsdaten und gehören nur auf den Server
 caddy-extra/*.conf
+caddy-extra/*.caddy
 
 # Sicherungskopien der .env aus scripts/set-smtp.sh
 .env.backup-*
